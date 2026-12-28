@@ -49,6 +49,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Runtime.Serialization" />
@@ -71,6 +72,12 @@
     <Compile Include="ItemVentaDTO.cs" />
     <Compile Include="ResultadoVentaDTO.cs" />
     <Compile Include="IServicioOptica.cs" />
+    <Compile Include="ErrorVentaDTO.cs" />
+    <Compile Include="Datos\Conexion.cs" />
+    <Compile Include="Datos\Fallos.cs" />
+    <Compile Include="Datos\AuditoriaDatos.cs" />
+    <Compile Include="Datos\ProductoDatos.cs" />
+    <Compile Include="Datos\VentaDatos.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServicioOptica.svc.cs">
       <DependentUpon>ServicioOptica.svc</DependentUpon>
@@ -112,4 +119,4 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-</Project>
+</Project>

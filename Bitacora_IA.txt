@@ -1,0 +1,37 @@
+BITÁCORA DE USO DE INTELIGENCIA ARTIFICIAL
+Evaluación Aplicativa 1 – Servicios Web
+
+Proyecto: ServicioOpticaWCF
+Herramienta de IA: ChatGPT (OpenAI)
+Fecha de revisión y pruebas: 24/11/2026
+
+(a) PROMPT TÉCNICO UTILIZADO
+
+"Estoy trabajando en un servicio WCF con .NET Framework 4.7.2. Revisa la sección <system.serviceModel> de mi Web.config y compárala con las clases del proyecto. Valida si el XML está bien formado; si el nombre del servicio y el contrato coinciden con el código; si están definidos los endpoints basico (basicHttpBinding) y seguro (wsHttpBinding) con bindingConfiguration personalizado; y si se publican los metadatos para obtener el WSDL. Indica también qué puedo comprobar en Visual Studio y qué conclusiones no debo afirmar sin ejecutar el servicio."
+
+El XML revisado fue el archivo ServicioOpticaWCF/Web.config del proyecto.
+
+(b) RESPUESTA DE LA IA (RESUMEN)
+
+- La configuración XML está bien formada. El servicio configurado como ServicioOpticaWCF.ServicioOptica coincide con la clase que implementa el servicio, y ServicioOpticaWCF.IServicioOptica coincide con la interfaz marcada con ServiceContract.
+- Hay dos endpoints para el mismo contrato: basico usa basicHttpBinding y BindingBasico; seguro usa wsHttpBinding y BindingSeguro. Los nombres de las configuraciones están declarados en la sección bindings.
+- BindingBasico tiene seguridad None. BindingSeguro tiene seguridad Message y credenciales Windows. El comportamiento OpticaBehavior habilita la publicación HTTP del WSDL con httpGetEnabled="true".
+- La revisión del archivo puede validar la configuración escrita, pero solo ejecutar el servicio permite comprobar que se activa y responde en el entorno local.
+
+(c) ANÁLISIS CRÍTICO Y APLICACIÓN EN EL PROYECTO
+
+Comparé las sugerencias con el código y probé el servicio localmente:
+
+- Al abrir la raíz http://localhost:54871 se mostró un listado de archivos. Eso era la raíz del sitio, no el WSDL.
+- Al abrir http://localhost:54871/ServicioOptica.svc?wsdl se mostró el documento XML del WSDL, por lo que comprobé que el servicio publicaba sus metadatos.
+- WCF Test Client agregó el servicio y mostró dos endpoints: BasicHttpBinding y WSHttpBinding, correspondientes a las direcciones configuradas como basico y seguro.
+- Ejecuté ListarProductos() en el endpoint BasicHttpBinding. La invocación terminó correctamente y la respuesta indicó length=2.
+- Repetí ListarProductos() en el endpoint WSHttpBinding. También terminó correctamente y devolvió length=2.
+
+La prueba del WSDL y las llamadas de ListarProductos() confirman el funcionamiento local observado durante esta sesión. No probé todas las operaciones (ConsultarVentaPorId y RegistrarVenta), ni una publicación en IIS o en otro equipo. Por eso no afirmo que esas operaciones o un despliegue externo estén verificados. La configuración wsHttpBinding usa seguridad de mensaje con credenciales Windows; el resultado observado corresponde a este entorno local.
+
+EVIDENCIAS ADJUNTAS
+
+Las capturas están guardadas en la carpeta ServicioOpticaWCF/Evidencias:
+- Imagen1.png: WCF Test Client con el servicio agregado y los dos endpoints visibles.
+- Imagen2.png: resultado de ListarProductos() en WCF Test Client; la respuesta muestra length=2.
